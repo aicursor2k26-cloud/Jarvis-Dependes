@@ -1,0 +1,27 @@
+name: JarvisReceiver
+options:
+  bundleIdPrefix: com.jarvis
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  JarvisReceiver:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Sources/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: "Приложение принимает видео-поток с ПК по USB-кабелю для отображения захваченного экрана."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jarvis.receiver
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        # Сборка в CI без сертификата разработчика - подпись сделает Sideloadly на телефоне.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
